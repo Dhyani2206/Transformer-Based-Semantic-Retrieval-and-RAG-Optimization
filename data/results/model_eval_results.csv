@@ -1,0 +1,4 @@
+model,spearman,pearson,short
+sentence-transformers/all-MiniLM-L6-v2,0.561709,0.581794,MiniLM-L6
+sentence-transformers/all-mpnet-base-v2,0.605511,0.618894,MPNet-base
+thenlper/gte-small,0.605252,0.614555,GTE-small

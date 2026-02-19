@@ -1,0 +1,14 @@
+torch
+transformers
+sentence-transformers
+datasets
+scikit-learn
+pandas
+numpy
+scipy
+tqdm
+peft
+bitsandbytes
+accelerate
+matplotlib
+seaborn
