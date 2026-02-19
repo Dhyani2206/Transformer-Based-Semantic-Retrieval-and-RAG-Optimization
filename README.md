@@ -1,64 +1,90 @@
-# Comparative Analysis of Transformer Models for Semantic Term Retrieval
+# Scalable Semantic Term Retrieval with Transformers
 
-This project benchmarks small and large transformer architectures for semantic term retrieval using the Multi-Word Term Relatedness (MWTR) dataset.
+An end-to-end semantic retrieval pipeline benchmarking lightweight bi-encoders against QLoRA-tuned large cross-encoders on the MWTR dataset.
 
-We evaluate whether larger transformer models truly capture deeper semantic understanding or whether efficient smaller encoders can compete.
-
----
-
-## Research Questions
-
-- Do larger models improve semantic relatedness understanding?
-- How does triplet loss reshape embedding space?
-- Can QLoRA fine-tuning make large models feasible on limited hardware?
-- Where does the efficiency vs accuracy trade-off lie?
+This project evaluates the trade-off between accuracy, latency, and computational cost in modern transformer-based retrieval systems.
 
 ---
 
-## Architecture Overview
+## Problem
 
-### Small Model Pipeline (Bi-Encoders)
-- MPNet-base (768d, 109M)
-- MiniLM (384d, 33M)
-- GTE-small (384d, 33M)
+Search systems must balance:
 
-Fine-tuned using Triplet Loss and evaluated for retrieval.
+- Semantic accuracy
+- Latency
+- Compute efficiency
+- Scalability
 
-Cross-encoder reranking added to refine precision.
-
----
-
-### Large Model Pipeline (Cross-Encoders)
-- LLaMA-8B
-- DeepSeek-7B
-- Gemma-7B
-
-Fine-tuned using QLoRA (4-bit quantization + LoRA adapters).
-
-Trained as regression cross-encoders producing semantic similarity scores (0–1).
+Do larger LLMs justify their cost for semantic retrieval tasks?
 
 ---
 
-## Evaluation Metricss
+## System Architecture
+
+### Phase 1 — Fast Retrieval Layer (Bi-Encoders)
+
+Models:
+- MPNet-base
+- MiniLM
+- GTE-small
+
+Training:
+- Triplet Loss to reshape embedding space
+- Vector similarity search for retrieval
+
+Goal:
+High-speed semantic candidate generation.
+
+---
+
+### Phase 2 — Precision Layer (Cross-Encoders)
+
+Models:
+- LLaMA-8B (QLoRA)
+- DeepSeek-7B (QLoRA)
+- Gemma-7B (QLoRA)
+
+Training:
+- 4-bit NF4 quantization
+- LoRA adapters (parameter-efficient fine-tuning)
+- Regression-based semantic scoring (0–1 scale)
+
+Goal:
+Fine-grained semantic reranking.
+
+---
+
+## Evaluation Metrics
 
 - Spearman Correlation
 - Pearson Correlation
 - Retrieval Precision
-- Embedding Similarity Analysis
+- Embedding Space Analysis
 
 ---
-## Key Findings
 
-- GTE-small achieved strongest efficiency-to-performance ratio.
+## Key Insights
+
+- GTE-small delivered the best efficiency-to-performance ratio.
 - Large cross-encoders significantly improved fine-grained semantic scoring.
-- LLaMA-8B and DeepSeek-7B showed highest correlation with human judgments.
-- Large models act as semantic "teacher models" in retrieval systems.
+- LLaMA-8B and DeepSeek-7B achieved highest correlation with human judgments.
+- Large models function effectively as "semantic teacher models" in multi-stage retrieval systems.
 
 ---
 
-## Future Work
+## Production Insight
+
+A hybrid system is optimal:
+- Small bi-encoders for fast retrieval
+- Large cross-encoders for selective reranking
+- Adaptive routing for latency-aware deployment
+
+---
+
+## Future Improvements
 
 - Knowledge distillation from large to small models
-- Adaptive routing based on query difficulty
-- Real-time interactive retrieval demo
+- Query-based routing strategy
+- REST API deployment
+- Interactive semantic search demo
 
