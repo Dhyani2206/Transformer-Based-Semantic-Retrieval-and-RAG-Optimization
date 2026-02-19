@@ -1,4 +1,4 @@
-# 🔍 Comparative Analysis of Transformer Models for Semantic Term Retrieval
+# Comparative Analysis of Transformer Models for Semantic Term Retrieval
 
 This project benchmarks small and large transformer architectures for semantic term retrieval using the Multi-Word Term Relatedness (MWTR) dataset.
 
